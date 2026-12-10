@@ -54,7 +54,7 @@ export const DEFAULT_PARAMS: Params = {
   dipMaxBelowHigh: 0.75,
   dipMinNet60: 0.7,
   dipMinBuyers60: 4,
-  dipProbeSol: 0.35,
+  dipProbeSol: 0.25,
   dipCapSol: 2.2,
   breakoutProbeSol: 0.01,
   probeSol: 0.01,
@@ -295,7 +295,7 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
           if (mult >= 1.3 || mult <= 0.85 || slot - h.firstSlot > 150) { sellAll(mint, h); continue; }
         } else if (h.sleeve === 'R') {
           if (value > h.peakValue) h.peakValue = value;
-          if (mult <= 0.85) { sellAll(mint, h); continue; }
+          if (mult <= 0.88) { sellAll(mint, h); continue; }
           if (h.peakValue >= cost * 1.5 && value < h.peakValue * 0.6) { sellAll(mint, h); continue; }
           const f120 = windowStats(tape.ticks, slot - p.winFast);
           const s300 = windowStats(tape.ticks, slot - p.winSlow);
@@ -401,8 +401,8 @@ export function createStrategy(p: Params = DEFAULT_PARAMS): Bot {
             fast60.net >= -0.3 && fast60.buyers >= 2 && (fast60.buySol <= 0 || fast60.sellSol / fast60.buySol <= 0.5);
           const lottery = age <= 120 && rq >= 2.5 && rq <= 15 && slow.buyers >= 5 &&
             sellRatio <= 0.2 && fast60.net >= 1.0 && slow.high > 0 && price >= slow.high * 0.9;
-          const runner = rq >= 8 && rq <= 52 && age >= 25 && slow.trades >= 8 && slow.buyers >= 6 &&
-            fast60.net >= 0.4 && slow.net >= 1.5 &&
+          const runner = rq >= 8 && rq <= 52 && age >= 25 && slow.trades >= 8 && slow.buyers >= 8 &&
+            fast60.net >= 0.4 && slow.net >= 2.0 &&
             slow.high > 0 && price >= slow.high * 0.85 && price <= slow.high * 0.93 && sellRatio <= 0.4 && slow.maxBuyerShare <= 0.55;
           if (dipReclaim) {
             probe = p.dipProbeSol; capSol = p.dipCapSol; score = 3 + fast60.net; sleeve = 'D';
